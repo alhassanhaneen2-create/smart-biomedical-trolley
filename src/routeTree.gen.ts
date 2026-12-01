@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalibrationRouteImport } from './routes/calibration'
+import { Route as DeviceRecognitionRouteImport } from './routes/device-recognition'
+import { Route as InventoryRouteImport } from './routes/inventory'
+import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as MedicalDevicesRouteImport } from './routes/medical-devices'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TestingEquipmentRouteImport } from './routes/testing-equipment'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalibrationRoute = CalibrationRouteImport.update({
+  id: '/calibration',
+  path: '/calibration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeviceRecognitionRoute = DeviceRecognitionRouteImport.update({
+  id: '/device-recognition',
+  path: '/device-recognition',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryRoute = InventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaintenanceRoute = MaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalDevicesRoute = MedicalDevicesRouteImport.update({
+  id: '/medical-devices',
+  path: '/medical-devices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingEquipmentRoute = TestingEquipmentRouteImport.update({
+  id: '/testing-equipment',
+  path: '/testing-equipment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calibration': typeof CalibrationRoute
+  '/device-recognition': typeof DeviceRecognitionRoute
+  '/inventory': typeof InventoryRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/medical-devices': typeof MedicalDevicesRoute
+  '/notifications': typeof NotificationsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/testing-equipment': typeof TestingEquipmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calibration': typeof CalibrationRoute
+  '/device-recognition': typeof DeviceRecognitionRoute
+  '/inventory': typeof InventoryRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/medical-devices': typeof MedicalDevicesRoute
+  '/notifications': typeof NotificationsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/testing-equipment': typeof TestingEquipmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calibration': typeof CalibrationRoute
+  '/device-recognition': typeof DeviceRecognitionRoute
+  '/inventory': typeof InventoryRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/medical-devices': typeof MedicalDevicesRoute
+  '/notifications': typeof NotificationsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/testing-equipment': typeof TestingEquipmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/calibration'
+    | '/device-recognition'
+    | '/inventory'
+    | '/maintenance'
+    | '/medical-devices'
+    | '/notifications'
+    | '/reports'
+    | '/settings'
+    | '/testing-equipment'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/calibration'
+    | '/device-recognition'
+    | '/inventory'
+    | '/maintenance'
+    | '/medical-devices'
+    | '/notifications'
+    | '/reports'
+    | '/settings'
+    | '/testing-equipment'
+  id:
+    | '__root__'
+    | '/'
+    | '/calibration'
+    | '/device-recognition'
+    | '/inventory'
+    | '/maintenance'
+    | '/medical-devices'
+    | '/notifications'
+    | '/reports'
+    | '/settings'
+    | '/testing-equipment'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalibrationRoute: typeof CalibrationRoute
+  DeviceRecognitionRoute: typeof DeviceRecognitionRoute
+  InventoryRoute: typeof InventoryRoute
+  MaintenanceRoute: typeof MaintenanceRoute
+  MedicalDevicesRoute: typeof MedicalDevicesRoute
+  NotificationsRoute: typeof NotificationsRoute
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  TestingEquipmentRoute: typeof TestingEquipmentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calibration': {
+      id: '/calibration'
+      path: '/calibration'
+      fullPath: '/calibration'
+      preLoaderRoute: typeof CalibrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device-recognition': {
+      id: '/device-recognition'
+      path: '/device-recognition'
+      fullPath: '/device-recognition'
+      preLoaderRoute: typeof DeviceRecognitionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory': {
+      id: '/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof InventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maintenance': {
+      id: '/maintenance'
+      path: '/maintenance'
+      fullPath: '/maintenance'
+      preLoaderRoute: typeof MaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-devices': {
+      id: '/medical-devices'
+      path: '/medical-devices'
+      fullPath: '/medical-devices'
+      preLoaderRoute: typeof MedicalDevicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing-equipment': {
+      id: '/testing-equipment'
+      path: '/testing-equipment'
+      fullPath: '/testing-equipment'
+      preLoaderRoute: typeof TestingEquipmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalibrationRoute: CalibrationRoute,
+  DeviceRecognitionRoute: DeviceRecognitionRoute,
+  InventoryRoute: InventoryRoute,
+  MaintenanceRoute: MaintenanceRoute,
+  MedicalDevicesRoute: MedicalDevicesRoute,
+  NotificationsRoute: NotificationsRoute,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  TestingEquipmentRoute: TestingEquipmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
