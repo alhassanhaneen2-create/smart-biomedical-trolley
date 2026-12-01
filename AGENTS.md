@@ -32,3 +32,4 @@ use the editor.
 - SBMT shell (sidebar, top bar, demo banner) wraps every route in __root.tsx via AppShell; why: one consistent layout.
 - Demo role lives in RoleProvider context (src/components/sbmt/role-context.tsx); UI permissions read PERMISSIONS from it; why: demo-only, no accounts.
 - Navy/steel/teal palette is defined as tokens in src/styles.css (navy, success, warning); no gradients or dark theme; why: user's strict clinical theme.
+- Sample device data lives in src/components/sbmt/devices.ts; "Start Maintenance Session" passes ?device=<assetId> to /maintenance; why: one shared source for demo devices.
