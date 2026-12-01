@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from "@/components/sbmt/app-shell";
 import { RoleProvider } from "@/components/sbmt/role-context";
+import { StoreProvider } from "@/components/sbmt/store";
 
 function NotFoundComponent() {
   return (
@@ -129,9 +130,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <RoleProvider>
+        <StoreProvider>
         <AppShell>
           <Outlet />
         </AppShell>
+        </StoreProvider>
       </RoleProvider>
     </QueryClientProvider>
   );

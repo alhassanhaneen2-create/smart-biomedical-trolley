@@ -5,6 +5,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useRole, PERMISSIONS } from "@/components/sbmt/role-context";
+import { useStore } from "@/components/sbmt/store";
+import { stockStatus } from "@/components/sbmt/rules";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,7 +30,7 @@ const badge: Record<Level, string> = {
 };
 const bar: Record<Level, string> = { success: "bg-success", warning: "bg-warning", critical: "bg-destructive" };
 
-const KPIS = [
+const BASE_KPIS = [
   { label: "Total Registered Devices", value: "142", icon: HeartPulse, note: "Across 9 departments" },
   { label: "Under Maintenance", value: "6", icon: Wrench, note: "2 corrective · 4 preventive", level: "warning" as Level },
   { label: "Completed Tasks", value: "89", icon: CheckCircle2, note: "This quarter", level: "success" as Level },
@@ -84,6 +86,14 @@ function Badge({ level, children }: { level: Level; children: React.ReactNode })
 function Dashboard() {
   const { role } = useRole();
   const perms = PERMISSIONS[role];
+  const { records, inventory } = useStore();
+  const notOk = records.filter((r) => r.finalStatus !== "Operational").length;
+  const low = inventory.filter((i) => stockStatus(i.qty, i.min, i.missing) !== "Available").length;
+  const KPIS = BASE_KPIS.map((k) =>
+    k.label === "Completed Tasks" ? { ...k, value: String(89 + records.length) }
+    : k.label === "Under Maintenance" ? { ...k, value: String(6 + notOk) }
+    : k.label === "Low Spare Parts" ? { ...k, value: String(low) }
+    : k);
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">

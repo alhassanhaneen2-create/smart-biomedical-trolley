@@ -2,8 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { Wrench, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { statusClass, type Device } from "./devices";
+import { useStore } from "./store";
 
 export function DeviceProfile({ device: d }: { device: Device }) {
+  const { records } = useStore();
+  const saved = records.filter((r) => r.assetId === d.assetId);
+  const history = [
+    ...saved.map((r) => ({ date: r.date, type: r.type, tech: r.technician, result: `${r.overall} · ${r.finalStatus}` })),
+    ...d.history,
+  ];
   const fields: [string, string][] = [
     ["Manufacturer", d.manufacturer], ["Model", d.model], ["Serial Number", d.serial], ["Asset ID", d.assetId],
     ["Department", d.department], ["Room Location", d.room], ["Last Maintenance", d.lastPM], ["Next Maintenance", d.nextPM],
@@ -50,8 +57,8 @@ export function DeviceProfile({ device: d }: { device: Device }) {
               <tr><th className="px-3 py-2">Date</th><th className="px-3 py-2">Type</th><th className="px-3 py-2">Technician</th><th className="px-3 py-2">Result</th></tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {d.history.map((h) => (
-                <tr key={h.date + h.type}><td className="px-3 py-2 font-mono text-xs">{h.date}</td><td className="px-3 py-2">{h.type}</td><td className="px-3 py-2">{h.tech}</td><td className="px-3 py-2">{h.result}</td></tr>
+              {history.map((h) => (
+                <tr key={h.date + h.type + h.tech + h.result}><td className="px-3 py-2 font-mono text-xs">{h.date}</td><td className="px-3 py-2">{h.type}</td><td className="px-3 py-2">{h.tech}</td><td className="px-3 py-2">{h.result}</td></tr>
               ))}
             </tbody>
           </table>
