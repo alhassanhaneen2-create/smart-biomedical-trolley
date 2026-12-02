@@ -33,3 +33,4 @@ use the editor.
 - Demo role lives in RoleProvider context (src/components/sbmt/role-context.tsx); UI permissions read PERMISSIONS from it; why: demo-only, no accounts.
 - Navy/steel/teal palette is defined as tokens in src/styles.css (navy, success, warning); no gradients or dark theme; why: user's strict clinical theme.
 - Sample device data lives in src/components/sbmt/devices.ts; "Start Maintenance Session" passes ?device=<assetId> to /maintenance; why: one shared source for demo devices.
+- Demo data (records, inventory, calibrations) persists in localStorage via StoreProvider (src/components/sbmt/store.tsx); pass/fail and stock/calibration rules live in rules.ts with tests; why: demo app with no accounts.
